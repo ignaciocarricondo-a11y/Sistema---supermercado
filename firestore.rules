@@ -8,7 +8,7 @@ service cloud.firestore {
     function dueno() { return principal() || (activo() && yo().rango == 'Dueño'); }
     function tiene(l) { return activo() && yo().permisos.keys().hasAny(l); }
     function fin() { return dueno() || tiene(['hoy','pgc','bus','reg','ing','gas','cli','emp','ctl','chq','sem','cajctl']); }
-    function bole() { return tiene(['bol']); }
+    function bole() { return tiene(['bol','crb']); }
     function pagos() { return tiene(['pgd']); }
     function caja() { return tiene(['caj']); }
     function depo() { return tiene(['tra','mer']); }
@@ -46,6 +46,10 @@ service cloud.firestore {
       allow create: if col == 'boletas' && bole() && request.resource.data.por == mio() && request.resource.data.estado == 'por revisar';
       allow create: if col == 'proveedores' && bole() && request.resource.data.por == mio();
       allow update: if col == 'proveedores' && bole() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rubro','cuit']);
+      allow read, create, update: if col in ['catalogo','puente'] && bole();
+      allow create: if col == 'bolpag' && bole() && request.resource.data.por == mio() && request.resource.data.estado == 'pendiente';
+      allow read: if col == 'bolpag' && pagos();
+      allow update: if col == 'bolpag' && pagos() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','pg','pgEl']) && request.resource.data.estado == 'pagado';
       allow read: if col in ['pagosdir','pagosadj','pgefec'] && pagos();
       allow create: if col in ['pagosadj','pgefec'] && pagos() && request.resource.data.por == mio();
       allow create: if col == 'pagosdir' && pagos() && request.resource.data.por == mio() && request.resource.data.estado == 'ok' && !('revisado' in request.resource.data);

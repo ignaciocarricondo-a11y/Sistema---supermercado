@@ -58,3 +58,4 @@ details.intro{background:var(--card);border:1px dashed var(--bd);border-radius:1
 .seg3 button{font-size:13px;padding:10px 4px}
 .tadd>input[type=number].tpr{grid-column:1/-1}.trow.tw{flex-wrap:wrap}.trow.tw .tn{flex:1 1 100%}.trow.tw .tq{margin-left:auto}
 #net{position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:19;max-width:520px;margin:auto;border-radius:12px;padding:10px 14px;font:600 13.5px/1.3 system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);display:none}#net.on{display:block;background:#1f2a24;color:#fff;left:auto;right:12px;max-width:none;width:auto;margin:0;padding:8px 12px}#net.off{display:block;background:#b7791f;color:#fff}
+.crg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}

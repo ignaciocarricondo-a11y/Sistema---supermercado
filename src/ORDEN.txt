@@ -13,6 +13,7 @@
 11-traslados.js
 12-rinde-hoy-gastos-configuracion.js
 12b-pagos-directos.js
+12c-carga-boletas.js
 13-buscar-usuarios-empleados.js
 14-control-cheques-informes.js
 15-acciones.js

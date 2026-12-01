@@ -1,6 +1,6 @@
 /* Pagos a proveedores sin boleta previa: carga con comprobante, foto y firma; efectivo en mano; control semanal */
 let PGD=[],PGE=[],PGA=[],colPD,colPA,colPGE,colPGA,pgMed="Efectivo",pgFoto="",pgUlt="",pgSem="",pgVer="",pgAdj={},pgLeyendo=false;
-const SOLO=()=>!!(CFG&&CFG.soloPagos),SOLOK=["pgc","pgd","ctl","usr","mio"];
+const SOLO=()=>!!(CFG&&CFG.soloPagos),SOLOK=["pgc","pgd","crb","ctl","usr","mio"];
 const PGT=["Factura A","Factura B","Factura C","Remito","Boleta o ticket","Otro"];
 const pgAlto=()=>CFG&&CFG.pgAlto>0?Number(CFG.pgAlto):500000;
 const pgOk=x=>x.estado!="anulado",nkC=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""),nkB=s=>String(s||"").toLowerCase().replace(/[^a-z0-9.]/g,"");

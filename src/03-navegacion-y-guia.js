@@ -28,7 +28,7 @@ const PERMS=[["mio","Pantalla Mi cuenta (solo lo que esa persona retiró en merc
 const RANGOS={"Dueño":[],"Administrativo y pagos":["hoy","bus","bol","reg","caj","cajctl","tra","ing","gas","mer","cli","chq","saldos","mio"],"Administrativo":["bol","tra","mio"],"Encargado":["tra","mio"],"Cajero":["caj","mio"],"Depósito":["tra","mer","mio"],"Empleado":["tra","mio"],"Pagos a proveedores":["pgd","mio"]},PRE=RANGOS;
 const YOD={usuario:"dueno-principal",nombre:"Ignacio Carricondo",rango:"Dueño",permisos:{},empleado:"",estado:"ok",directo:true};
 let VER=null;const yoReal=()=>ownerC?YOD:(AU.find(u=>u.usuario==ses&&u.estado!="baja")||null),yo=()=>VER||yoReal();
-const puede=k=>{const m=yo();if(!m||!m.rango)return false;if(m.rango=="Dueño")return k!="mio";return !!(m.permisos||{})[k]};
+const puede=k=>{const m=yo();if(!m||!m.rango)return false;if(m.rango=="Dueño")return k!="mio";const pm=m.permisos||{};return !!pm[k]||(k=="crb"&&!!pm.bol)};
 function sync(){const m=yo();esDueno=!!m&&m.rango=="Dueño";uid=m?"a_"+m.usuario:cuid}
 async function hashP(salt,pw){const s=salt+":"+pw;try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let q=5381;for(let i=0;i<s.length;i++)q=((q<<5)+q+s.charCodeAt(i))>>>0;return "x"+q.toString(16)}}
 const nuevaSal=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
